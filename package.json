@@ -1,0 +1,27 @@
+{
+  "name": "pixi-skia-pdf",
+  "version": "1.0.0",
+  "description": "Pixi.js + Skia (CanvasKit) renderer with vector PDF export",
+  "type": "module",
+  "scripts": {
+    "copy:wasm": "node scripts/copy-wasm.mjs",
+    "predev": "npm run copy:wasm",
+    "dev": "vite",
+    "prebuild": "npm run copy:wasm",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:canvaskit-pdf": "bash scripts/build-canvaskit-pdf.sh"
+  },
+  "dependencies": {
+    "@rollerbird/canvaskit-wasm-pdf": "file:node_modules/html2pdf-skia/node_modules/@rollerbird/canvaskit-wasm-pdf",
+    "canvaskit-wasm": "^0.41.1",
+    "html2pdf-skia": "0.1.4",
+    "pixi.js-legacy": "7.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  },
+  "license": "MIT"
+}
